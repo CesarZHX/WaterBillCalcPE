@@ -1,0 +1,30 @@
+[project]
+name = "WaterBillCalcPE"
+version = "0.1.0"
+description = "A lightweight Python tool designed to automate the retrieval of monthly water bills for an entire building in **Peru** and calculate total water consumption and costs."
+authors = [
+    {name = "CesarZHX", email = "112836949+CesarZHX@users.noreply.github.com"},
+]
+dependencies = ["playwright-recaptcha>=0.5.1", "python-dotenv>=1.2.1"]
+requires-python = ">=3.12"
+readme = "README.md"
+license = {text = "MIT"}
+
+[build-system]
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"
+
+[dependency-groups]
+dev = [
+    "isort>=7.0.0",
+    "black>=25.12.0",
+    "mypy>=1.19.0",
+    "pytest-playwright-asyncio>=0.7.2",
+]
+
+[[tool.mypy.overrides]]
+module = ["playwright_recaptcha.recaptchav2.async_solver.*"]
+ignore_missing_imports = true
+
+[tool.pdm]
+distribution = true
